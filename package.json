@@ -1,0 +1,271 @@
+{
+  "name": "tablevault",
+  "displayName": "TableVault – MySQL/MariaDB/PostgreSQL",
+  "description": "%description%",
+  "version": "0.8.0",
+  "publisher": "maik-kluwe",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maik-kluwe/tablevault.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maik-kluwe/tablevault/issues"
+  },
+  "homepage": "https://github.com/maik-kluwe/tablevault#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0F2A44",
+    "theme": "dark"
+  },
+  "keywords": [
+    "mysql",
+    "mariadb",
+    "postgresql",
+    "postgres",
+    "database",
+    "sql",
+    "table editor",
+    "database client",
+    "user management"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Data Science",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tablevault",
+          "title": "TableVault",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "tablevault": [
+        {
+          "id": "tablevault.connections",
+          "name": "%view.connections%"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "tablevault.connections",
+        "contents": "%view.welcome%"
+      }
+    ],
+    "commands": [
+      {
+        "command": "tablevault.addConnection",
+        "title": "%command.addConnection%",
+        "icon": "$(add)",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.refresh",
+        "title": "%command.refresh%",
+        "icon": "$(refresh)",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.editConnection",
+        "title": "%command.editConnection%",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.removeConnection",
+        "title": "%command.removeConnection%",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.openTable",
+        "title": "%command.openTable%",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.showLog",
+        "title": "%command.showLog%",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.manageUsers",
+        "title": "%command.manageUsers%",
+        "icon": "$(person)",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.connect",
+        "title": "%command.connect%",
+        "icon": "$(plug)",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.disconnect",
+        "title": "%command.disconnect%",
+        "icon": "$(debug-disconnect)",
+        "category": "TableVault"
+      },
+      {
+        "command": "tablevault.duplicateConnection",
+        "title": "%command.duplicateConnection%",
+        "icon": "$(copy)",
+        "category": "TableVault"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "tablevault.addConnection",
+          "when": "view == tablevault.connections",
+          "group": "navigation"
+        },
+        {
+          "command": "tablevault.refresh",
+          "when": "view == tablevault.connections",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "tablevault.connect",
+          "when": "view == tablevault.connections && viewItem == connection.disconnected",
+          "group": "inline"
+        },
+        {
+          "command": "tablevault.disconnect",
+          "when": "view == tablevault.connections && viewItem == connection.connected",
+          "group": "inline"
+        },
+        {
+          "command": "tablevault.connect",
+          "when": "view == tablevault.connections && viewItem == connection.disconnected",
+          "group": "0_connect@1"
+        },
+        {
+          "command": "tablevault.disconnect",
+          "when": "view == tablevault.connections && viewItem == connection.connected",
+          "group": "0_connect@1"
+        },
+        {
+          "command": "tablevault.manageUsers",
+          "when": "view == tablevault.connections && viewItem == connection.connected",
+          "group": "1_view@1"
+        },
+        {
+          "command": "tablevault.refresh",
+          "when": "view == tablevault.connections && viewItem =~ /^(connection\\.connected|database|schema)$/",
+          "group": "1_view@2"
+        },
+        {
+          "command": "tablevault.editConnection",
+          "when": "view == tablevault.connections && viewItem =~ /^connection\\./",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "tablevault.duplicateConnection",
+          "when": "view == tablevault.connections && viewItem =~ /^connection\\./",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "tablevault.removeConnection",
+          "when": "view == tablevault.connections && viewItem =~ /^connection\\./",
+          "group": "2_edit@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "tablevault.openTable",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.editConnection",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.removeConnection",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.manageUsers",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.connect",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.disconnect",
+          "when": "false"
+        },
+        {
+          "command": "tablevault.duplicateConnection",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TableVault",
+      "properties": {
+        "tablevault.pageSize": {
+          "type": "number",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 5000,
+          "description": "%config.pageSize%"
+        },
+        "tablevault.queryTimeoutSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 3600,
+          "description": "%config.queryTimeoutSeconds%"
+        },
+        "tablevault.changeLog.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.changeLog.enabled%"
+        },
+        "tablevault.changeLog.retentionMonths": {
+          "type": "number",
+          "default": 12,
+          "minimum": 0,
+          "description": "%config.changeLog.retentionMonths%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "esbuild src/extension.ts --bundle --platform=node --target=node18 --external:vscode --outfile=dist/extension.js --minify --sourcemap=external",
+    "package": "npm run typecheck && npm run build && node -e \"require('fs').mkdirSync('build', { recursive: true })\" && vsce package --no-dependencies --out build/",
+    "test": "node scripts/test.mjs",
+    "test:core": "node scripts/test.mjs core",
+    "test:ui": "node scripts/test.mjs ui",
+    "shots": "node scripts/test.mjs shots",
+    "testdb:up": "docker compose -f test/docker-compose.yml up -d --wait",
+    "testdb:down": "docker compose -f test/docker-compose.yml down -v"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/pg": "^8.23.1",
+    "@types/vscode": "^1.85.0",
+    "@vscode/codicons": "^0.0.46-24",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.63.0",
+    "typescript": "^7.0.2"
+  }
+}

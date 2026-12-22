@@ -1,0 +1,40 @@
+/* Verbindungsdialog */
+.cpage { max-width: 680px; margin: 0 auto; padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 14px; }
+.chead { display: flex; align-items: center; gap: 12px; }
+.chead h1 { margin: 0; font-size: 18px; font-weight: 600; }
+.chead .sub { color: var(--vscode-descriptionForeground); font-size: 12.5px; margin-top: 2px; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  background: color-mix(in srgb, var(--vscode-focusBorder) 18%, transparent); color: var(--vscode-textLink-foreground);
+}
+.avatar .codicon { font-size: 20px; }
+
+.csection {
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); border-radius: 6px; padding: 12px 14px 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.csection h3 { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--vscode-descriptionForeground); }
+.frow { display: flex; gap: 12px; align-items: flex-start; }
+.frow .grow { flex: 1; min-width: 0; }
+.frow .port { width: 110px; flex: none; }
+.field.invalid input { border-color: var(--vscode-errorForeground); }
+.field small.ferror { color: var(--vscode-errorForeground); display: inline-flex; align-items: center; gap: 3px; }
+.field small.ferror .codicon { font-size: 12px; }
+.field small.inline { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+
+/* Servertyp als Umschalter */
+.segmented { display: inline-flex; border: 1px solid var(--vscode-input-border, var(--vscode-panel-border)); border-radius: 4px; overflow: hidden; align-self: flex-start; }
+.segmented button {
+  height: 26px; padding: 0 14px; border: 0; border-radius: 0; background: transparent; color: var(--vscode-foreground);
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.segmented button + button { border-left: 1px solid var(--vscode-input-border, var(--vscode-panel-border)); }
+.segmented button:hover:not(.on) { background: var(--vscode-toolbar-hoverBackground); }
+.segmented button.on { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+
+.pwfield { display: flex; gap: 2px; align-items: center; }
+.pwfield input { flex: 1; min-width: 0; }
+
+.cfooter { display: flex; gap: 8px; align-items: center; padding-top: 4px; }
+.cfooter .spacer { flex: 1; }
+.keyhint { text-align: right; font-size: 11px; color: var(--vscode-descriptionForeground); margin-top: -8px; }

@@ -1,0 +1,19 @@
+{
+  "description": "Tabellen und Benutzer auf MySQL-, MariaDB- und PostgreSQL-Servern ansehen und sicher bearbeiten.",
+  "view.connections": "Verbindungen",
+  "view.welcome": "Noch keine Verbindung angelegt.\n[Verbindung hinzufügen](command:tablevault.addConnection)",
+  "command.addConnection": "Verbindung hinzufügen",
+  "command.refresh": "Aktualisieren",
+  "command.editConnection": "Verbindung bearbeiten",
+  "command.removeConnection": "Verbindung entfernen",
+  "command.openTable": "Tabelle öffnen",
+  "command.showLog": "Änderungsprotokoll öffnen",
+  "command.manageUsers": "Benutzerverwaltung",
+  "command.connect": "Verbinden",
+  "command.disconnect": "Trennen",
+  "command.duplicateConnection": "Verbindung duplizieren",
+  "config.pageSize": "Anzahl Zeilen pro Seite in der Tabellenansicht.",
+  "config.queryTimeoutSeconds": "Zeitlimit für das Laden einer Tabellenseite in Sekunden (0 = kein Limit). Schützt vor sehr langen Abfragen auf großen Tabellen.",
+  "config.changeLog.enabled": "Ausgeführte Änderungen (mit Rückgängig-SQL) in Monatsdateien protokollieren. Achtung: Die Dateien enthalten geänderte Werte im Klartext.",
+  "config.changeLog.retentionMonths": "Protokolldateien nach so vielen Monaten löschen (0 = nie löschen)."
+}

@@ -1,0 +1,19 @@
+{
+  "description": "View and safely edit tables and users on MySQL, MariaDB and PostgreSQL servers.",
+  "view.connections": "Connections",
+  "view.welcome": "No connection yet.\n[Add Connection](command:tablevault.addConnection)",
+  "command.addConnection": "Add Connection",
+  "command.refresh": "Refresh",
+  "command.editConnection": "Edit Connection",
+  "command.removeConnection": "Remove Connection",
+  "command.openTable": "Open Table",
+  "command.showLog": "Open Change Log",
+  "command.manageUsers": "User Management",
+  "command.connect": "Connect",
+  "command.disconnect": "Disconnect",
+  "command.duplicateConnection": "Duplicate Connection",
+  "config.pageSize": "Number of rows per page in the table view.",
+  "config.queryTimeoutSeconds": "Time limit in seconds for loading a table page (0 = no limit). Protects against very long queries on large tables.",
+  "config.changeLog.enabled": "Log executed changes (with undo SQL) to monthly files. Note: the files contain changed values in plain text.",
+  "config.changeLog.retentionMonths": "Delete log files after this many months (0 = never)."
+}

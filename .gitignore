@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+out/
+out-test/
+*.vsix
+*.log
+.env*
+
+# Internal documents, not published
+CLAUDE.md

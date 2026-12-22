@@ -1,0 +1,137 @@
+/* Gemeinsame Styles aller Webviews: Grundlayout, Kopfzeile, Buttons, Eingaben, Statuszeile, Prüfdialog. */
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); background: var(--vscode-editor-background);
+  /* abgeleitete Farben: dezente Gitterlinien und Zebrastreifen, passend zu hellen und dunklen Themes */
+  --grid-line: color-mix(in srgb, var(--vscode-foreground) 10%, transparent);
+  --grid-zebra: color-mix(in srgb, var(--vscode-foreground) 2.5%, transparent);
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+.header { display: flex; align-items: center; gap: 8px; padding: 7px 12px 5px; flex-wrap: wrap; }
+.header .hicon { color: var(--vscode-icon-foreground); opacity: .85; }
+.header .title { font-weight: 600; font-size: 13px; }
+.header .conn { color: var(--vscode-descriptionForeground); }
+.header .conn::before { content: '·'; margin-right: 8px; }
+.header .reason { color: var(--vscode-descriptionForeground); font-size: 12px; }
+.badge { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; display: inline-flex; align-items: center; gap: 3px; }
+.badge .codicon { font-size: 12px; }
+.badge.ro { background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px 8px 5px; border-bottom: 1px solid var(--vscode-panel-border); align-items: center; }
+.toolbar .group { display: flex; gap: 4px; align-items: center; }
+.toolbar .group.right { margin-left: auto; }
+.toolbar .sep { width: 1px; height: 16px; margin: 0 5px; background: var(--vscode-panel-border); }
+.toolbar .spacer, .statusbar .spacer, .buttons .spacer { flex: 1; }
+.toolbar .label, .pageinfo { color: var(--vscode-descriptionForeground); padding: 0 4px; font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
+
+/* Werkzeugknöpfe im Stil der VS-Code-Leisten: ohne Rahmen, Hover-Fläche */
+button.tbtn {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px; border: 0; border-radius: 4px;
+  background: transparent; color: var(--vscode-foreground);
+}
+button.tbtn.icon-only { width: 26px; justify-content: center; padding: 0; }
+button.tbtn:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); }
+button.tbtn.active { color: var(--vscode-textLink-foreground); }
+button.tbtn.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); padding: 0 10px; }
+button.tbtn.primary:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+button.tbtn .count {
+  font-size: 11px; line-height: 16px; min-width: 16px; padding: 0 4px; border-radius: 8px; text-align: center; box-sizing: border-box;
+  background: var(--vscode-badge-background); color: var(--vscode-badge-foreground);
+}
+button.tbtn.primary .count { background: var(--vscode-button-foreground); color: var(--vscode-button-background); }
+
+/* Statusleiste unten */
+.statusbar {
+  display: flex; align-items: center; gap: 2px; min-height: 22px; padding: 0 8px; font-size: 12px;
+  background: var(--vscode-statusBar-background, var(--vscode-sideBar-background)); color: var(--vscode-statusBar-foreground, var(--vscode-foreground));
+  border-top: 1px solid var(--vscode-statusBar-border, var(--vscode-panel-border));
+}
+.statusbar .msg { display: inline-flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.statusbar .msg.error { color: var(--vscode-errorForeground); }
+.statusbar .msg.success { color: var(--vscode-charts-green, #388a34); }
+.statusbar .item { display: inline-flex; align-items: center; gap: 3px; padding: 0 6px; white-space: nowrap; color: var(--vscode-descriptionForeground); }
+.statusbar .item.pending { color: var(--vscode-editorGutter-modifiedBackground, var(--vscode-foreground)); }
+.statusbar .codicon { font-size: 13px; }
+button { font-family: inherit; font-size: inherit; color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); border: 1px solid var(--vscode-button-border, transparent); padding: 3px 9px; border-radius: 2px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground); }
+button.primary { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+button.primary:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: .45; cursor: default; }
+select, input[type=text] { font-family: inherit; font-size: inherit; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--vscode-panel-border)); padding: 2px 4px; border-radius: 2px; height: 24px; box-sizing: border-box; }
+select:focus, input[type=text]:focus, input[type=password]:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+input::placeholder { color: var(--vscode-input-placeholderForeground); }
+input[type=text] { width: 220px; }
+.status { min-height: 1.4em; padding: 3px 10px; font-size: .92em; }
+.status.error { color: var(--vscode-errorForeground); background: var(--vscode-inputValidation-errorBackground); }
+.status.success { color: var(--vscode-charts-green, #388a34); }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: flex-start; justify-content: center; z-index: 10; padding: 30px; }
+.dialog { background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); padding: 14px 18px; max-width: 1000px; width: 100%; max-height: calc(100vh - 60px); display: flex; flex-direction: column; box-shadow: 0 4px 20px rgba(0,0,0,.4); }
+.dialog h2 { margin: 0 0 8px; font-size: 1.2em; }
+.dialog p { margin: 0 0 8px; }
+.stmts { overflow: auto; flex: 1; margin: 6px 0; padding-left: 28px; }
+.stmt { margin-bottom: 8px; }
+.stmt .desc { font-weight: 600; }
+.stmt.delete .desc { color: var(--vscode-errorForeground); }
+.stmt pre { margin: 2px 0 0; padding: 6px; background: var(--vscode-textCodeBlock-background); white-space: pre-wrap; word-break: break-all; font-family: var(--vscode-editor-font-family); }
+.actions { display: flex; justify-content: flex-end; gap: 8px; padding-top: 8px; }
+.hint { opacity: .55; font-style: italic; }
+.hint.required { color: var(--vscode-errorForeground); opacity: 1; }
+button.icon { padding: 2px 7px; }
+.warn { color: var(--vscode-errorForeground); font-size: .92em; margin: 2px 0; }
+.stmt.warned .desc { color: var(--vscode-errorForeground); }
+
+/* ---- Bausteine für Formulare und Verwaltungsansichten ---- */
+button.tbtn.secondary { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); padding: 0 10px; }
+button.tbtn.secondary:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground); }
+button.tbtn.danger { color: var(--vscode-errorForeground); }
+button.tbtn.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--vscode-errorForeground) 15%, transparent); }
+
+.card {
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); border-radius: 6px; padding: 12px 14px; margin-top: 12px;
+  background: color-mix(in srgb, var(--vscode-editorWidget-background, var(--vscode-editor-background)) 60%, transparent);
+}
+.card h3 {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--vscode-descriptionForeground);
+}
+.card h3 .codicon { font-size: 14px; }
+
+.chip {
+  height: 22px; padding: 0 10px; border-radius: 11px; font-size: 12px; cursor: pointer;
+  border: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); background: transparent; color: var(--vscode-foreground);
+}
+.chip:hover { background: var(--vscode-toolbar-hoverBackground); }
+.chip.active { border-color: var(--vscode-focusBorder); color: var(--vscode-textLink-foreground); background: color-mix(in srgb, var(--vscode-focusBorder) 12%, transparent); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+
+.tag {
+  font-size: 11px; line-height: 16px; padding: 0 6px; border-radius: 8px; white-space: nowrap;
+  background: var(--vscode-badge-background); color: var(--vscode-badge-foreground);
+}
+.tag.accent { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.tag.warn { background: color-mix(in srgb, var(--vscode-charts-orange, #d18616) 25%, transparent); color: var(--vscode-foreground); }
+.tag.danger { background: var(--vscode-errorForeground); color: #fff; }
+
+.callout { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border-radius: 4px; border: 1px solid; font-size: 12.5px; }
+.callout .codicon { margin-top: 1px; }
+.callout.info { border-color: color-mix(in srgb, var(--vscode-focusBorder) 50%, transparent); background: color-mix(in srgb, var(--vscode-focusBorder) 10%, transparent); }
+.callout.success { border-color: color-mix(in srgb, var(--vscode-charts-green) 50%, transparent); background: color-mix(in srgb, var(--vscode-charts-green) 10%, transparent); }
+.callout.success .codicon { color: var(--vscode-charts-green); }
+.callout.error { border-color: color-mix(in srgb, var(--vscode-errorForeground) 55%, transparent); background: color-mix(in srgb, var(--vscode-errorForeground) 10%, transparent); }
+.callout.error .codicon, .callout.error:not(:has(.codicon)) { color: var(--vscode-errorForeground); }
+.hidden { display: none !important; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field > span { font-weight: 600; font-size: 12px; }
+.field small { color: var(--vscode-descriptionForeground); font-size: 11.5px; }
+.field input[type=text], .field input[type=password], .field select { width: 100%; }
+input[type=password] {
+  font-family: inherit; font-size: inherit; height: 24px; box-sizing: border-box; padding: 2px 6px; border-radius: 2px;
+  color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+}
+.note { color: var(--vscode-descriptionForeground); font-size: 12px; margin-top: 8px; display: flex; gap: 6px; align-items: flex-start; }
+.note .codicon { margin-top: 1px; font-size: 13px; }
+.note.error { color: var(--vscode-errorForeground); }
+.dialog h2 { display: flex; align-items: center; gap: 6px; }
+
+/* Kontrastreiche Themes: Flächen ohne eigene Kontur bekommen den Rahmen des Themes (in anderen Themes unsichtbar, ohne Layoutänderung). */
+.badge, button.primary, button.tbtn.primary, .chip { outline: 1px solid var(--vscode-contrastBorder, transparent); outline-offset: -1px; }

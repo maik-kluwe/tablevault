@@ -1,0 +1,15 @@
+.vscode/**
+.github/**
+src/**
+test/**
+out-test/**
+scripts/**
+build/**
+node_modules/**
+**/*.map
+**/*.log
+*.vsix
+tsconfig.json
+.gitignore
+.gitattributes
+CLAUDE.md

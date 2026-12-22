@@ -1,0 +1,25 @@
+# Wegwerf-Testserver für die Integrationstests (Ports bewusst NICHT 3306/5432, um lokale Server nicht zu treffen).
+#   docker compose -f test/docker-compose.yml up -d
+#   npm test
+#   docker compose -f test/docker-compose.yml down -v
+services:
+  mariadb:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: test
+    ports: ["127.0.0.1:3307:3306"]
+    volumes: ["./init-mariadb.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      retries: 20
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    ports: ["127.0.0.1:5433:5432"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "test"]
+      interval: 3s
+      retries: 20

@@ -1,0 +1,45 @@
+/* Theme-Variablen von VS Code (Dark Modern / Light Modern) für realistische Screenshots der Webviews. */
+export const DARK = `
+  --vscode-font-family: "Segoe UI", "DejaVu Sans", sans-serif; --vscode-font-size: 13px;
+  --vscode-editor-font-family: "DejaVu Sans Mono", Consolas, monospace; --vscode-editor-font-size: 13px;
+  --vscode-foreground: #cccccc; --vscode-descriptionForeground: #9d9d9d; --vscode-editor-background: #1f1f1f;
+  --vscode-panel-border: #2b2b2b; --vscode-widget-border: #313131; --vscode-focusBorder: #0078d4;
+  --vscode-button-background: #0078d4; --vscode-button-foreground: #ffffff; --vscode-button-hoverBackground: #026ec1;
+  --vscode-button-secondaryBackground: #313131; --vscode-button-secondaryForeground: #cccccc; --vscode-button-secondaryHoverBackground: #3c3c3c;
+  --vscode-button-border: #ffffff12; --vscode-input-background: #313131; --vscode-input-foreground: #cccccc; --vscode-input-border: #3c3c3c;
+  --vscode-input-placeholderForeground: #989898;
+  --vscode-list-hoverBackground: #2a2d2e; --vscode-list-activeSelectionBackground: #04395e; --vscode-list-inactiveSelectionBackground: #37373d;
+  --vscode-badge-background: #616161; --vscode-badge-foreground: #f8f8f8; --vscode-editorGroupHeader-tabsBackground: #181818;
+  --vscode-sideBar-background: #181818; --vscode-toolbar-hoverBackground: #5a5d5e50; --vscode-editorLineNumber-foreground: #6e7681;
+  --vscode-diffEditor-insertedTextBackground: #9ccc2c33; --vscode-diffEditor-insertedLineBackground: #9bb95533;
+  --vscode-diffEditor-removedTextBackground: #ff000033; --vscode-diffEditor-removedLineBackground: #ff000033;
+  --vscode-charts-green: #89d185; --vscode-charts-blue: #3794ff; --vscode-charts-orange: #d18616; --vscode-errorForeground: #f85149;
+  --vscode-inputValidation-errorBackground: #5a1d1d; --vscode-textCodeBlock-background: #2b2b2b; --vscode-editorWidget-background: #202020;
+  --vscode-statusBar-background: #181818; --vscode-statusBar-foreground: #cccccc; --vscode-statusBar-border: #2b2b2b;
+  --vscode-editorGutter-addedBackground: #2ea043; --vscode-editorGutter-modifiedBackground: #0078d4; --vscode-editorGutter-deletedBackground: #f85149;
+  --vscode-textLink-foreground: #4daafc; --vscode-icon-foreground: #cccccc; --vscode-scrollbarSlider-background: #79797966;
+  --vscode-widget-shadow: #0000005c; --vscode-symbolIcon-numberForeground: #b5cea8; --vscode-debugTokenExpression-number: #b5cea8;
+  --vscode-debugTokenExpression-string: #ce9178; --vscode-debugTokenExpression-boolean: #4e94ce;
+`;
+export const LIGHT = `
+  --vscode-font-family: "Segoe UI", "DejaVu Sans", sans-serif; --vscode-font-size: 13px;
+  --vscode-editor-font-family: "DejaVu Sans Mono", Consolas, monospace; --vscode-editor-font-size: 13px;
+  --vscode-foreground: #3b3b3b; --vscode-descriptionForeground: #3b3b3b; --vscode-editor-background: #ffffff;
+  --vscode-panel-border: #e5e5e5; --vscode-widget-border: #e5e5e5; --vscode-focusBorder: #005fb8;
+  --vscode-button-background: #005fb8; --vscode-button-foreground: #ffffff; --vscode-button-hoverBackground: #0258a8;
+  --vscode-button-secondaryBackground: #e5e5e5; --vscode-button-secondaryForeground: #3b3b3b; --vscode-button-secondaryHoverBackground: #cccccc;
+  --vscode-button-border: #0000001a; --vscode-input-background: #ffffff; --vscode-input-foreground: #3b3b3b; --vscode-input-border: #cecece;
+  --vscode-input-placeholderForeground: #767676;
+  --vscode-list-hoverBackground: #f2f2f2; --vscode-list-activeSelectionBackground: #e8e8e8; --vscode-list-inactiveSelectionBackground: #e4e6f1;
+  --vscode-badge-background: #cccccc; --vscode-badge-foreground: #3b3b3b; --vscode-editorGroupHeader-tabsBackground: #f8f8f8;
+  --vscode-sideBar-background: #f8f8f8; --vscode-toolbar-hoverBackground: #b8b8b850; --vscode-editorLineNumber-foreground: #6e7681;
+  --vscode-diffEditor-insertedTextBackground: #9ccc2c40; --vscode-diffEditor-insertedLineBackground: #9bb95533;
+  --vscode-diffEditor-removedTextBackground: #ff000033; --vscode-diffEditor-removedLineBackground: #ff000033;
+  --vscode-charts-green: #388a34; --vscode-charts-blue: #1a85ff; --vscode-charts-orange: #d18616; --vscode-errorForeground: #f85149;
+  --vscode-inputValidation-errorBackground: #f2dede; --vscode-textCodeBlock-background: #f8f8f8; --vscode-editorWidget-background: #f8f8f8;
+  --vscode-statusBar-background: #f8f8f8; --vscode-statusBar-foreground: #3b3b3b; --vscode-statusBar-border: #e5e5e5;
+  --vscode-editorGutter-addedBackground: #2ea043; --vscode-editorGutter-modifiedBackground: #005fb8; --vscode-editorGutter-deletedBackground: #f85149;
+  --vscode-textLink-foreground: #005fb8; --vscode-icon-foreground: #3b3b3b; --vscode-scrollbarSlider-background: #64646466;
+  --vscode-widget-shadow: #00000029; --vscode-symbolIcon-numberForeground: #098658; --vscode-debugTokenExpression-number: #098658;
+  --vscode-debugTokenExpression-string: #a31515; --vscode-debugTokenExpression-boolean: #0000ff;
+`;
